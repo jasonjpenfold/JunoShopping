@@ -31,7 +31,7 @@ def body(s):
         return ui.HStack(
         ui.Text(item.name) if item.bought == False else ui.Text(f"~~{item.name}~~",markdown=True),
         ui.Spacer(),
-        ui.Text("Yes" if item.bought else "No")
+        ui.Image(symbol="checkmark", color="blue") if item.bought == True else ui.Image(symbol="circle", color="red")
         )
     
     return ui.VStack(ui.Text("Shopping list goes here"),
