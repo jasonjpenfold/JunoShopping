@@ -29,7 +29,7 @@ state = State()
 def body(s):
     def table_row(item):
         return ui.HStack(
-        ui.Text(item.name),
+        ui.Text(item.name) if item.bought == False else ui.Text(f"~~{item.name}~~",markdown=True),
         ui.Spacer(),
         ui.Text("Yes" if item.bought else "No")
         )
